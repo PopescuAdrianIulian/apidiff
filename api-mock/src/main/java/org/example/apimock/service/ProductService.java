@@ -5,6 +5,7 @@ import org.example.apimock.entity.Category;
 import org.example.apimock.entity.Product;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
@@ -18,13 +19,11 @@ public class ProductService {
     @PostConstruct
     public void init() {
         products.add(new Product(idCounter.getAndIncrement(), "Laptop", "SKU-1001",
-                "Gaming laptop", 4500.0, Category.ELECTRONICS, true));
+                new BigDecimal("4500.00"), "RON", Category.ELECTRONICS, true));
         products.add(new Product(idCounter.getAndIncrement(), "T-Shirt", "SKU-1002",
-                "Cotton t-shirt", 89.99, Category.CLOTHING, true));
+                new BigDecimal("89.99"), "RON", Category.CLOTHING, true));
         products.add(new Product(idCounter.getAndIncrement(), "Coffee", "SKU-1003",
-                "Ground coffee 1kg", 55.0, Category.FOOD, false));
-        products.add(new Product(idCounter.getAndIncrement(), "Clean Code", "SKU-1004",
-                "Robert C. Martin", 150.0, Category.BOOKS, true));
+                new BigDecimal("55.00"), "RON", Category.FOOD, false));
     }
 
     public List<Product> findAll(Category category) {
@@ -34,6 +33,16 @@ public class ProductService {
         List<Product> result = new ArrayList<>();
         for (Product p : products) {
             if (p.getCategory() == category) {
+                result.add(p);
+            }
+        }
+        return result;
+    }
+
+    public List<Product> searchByName(String name) {
+        List<Product> result = new ArrayList<>();
+        for (Product p : products) {
+            if (p.getName().toLowerCase().contains(name.toLowerCase())) {
                 result.add(p);
             }
         }
@@ -62,19 +71,10 @@ public class ProductService {
         }
         existing.setName(product.getName());
         existing.setSku(product.getSku());
-        existing.setDescription(product.getDescription());
         existing.setPrice(product.getPrice());
+        existing.setCurrency(product.getCurrency());
         existing.setCategory(product.getCategory());
         existing.setAvailable(product.getAvailable());
         return existing;
-    }
-
-    public boolean delete(Long id) {
-        Product existing = findById(id);
-        if (existing == null) {
-            return false;
-        }
-        products.remove(existing);
-        return true;
     }
 }

@@ -19,8 +19,13 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<Product> getAll(@RequestParam(required = false) Category category) {
+    public List<Product> getAll(@RequestParam(required = true) Category category) {
         return productService.findAll(category);
+    }
+
+    @GetMapping("/search")
+    public List<Product> search(@RequestParam String name) {
+        return productService.searchByName(name);
     }
 
     @GetMapping("/{id}")
@@ -44,14 +49,5 @@ public class ProductController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(updated);
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        boolean deleted = productService.delete(id);
-        if (!deleted) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.noContent().build();
     }
 }
