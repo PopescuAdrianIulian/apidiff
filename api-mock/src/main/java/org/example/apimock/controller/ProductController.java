@@ -19,8 +19,10 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<Product> getAll(@RequestParam(required = true) Category category) {
-        return productService.findAll(category);
+    public List<Product> getAll(
+            @RequestParam(required = false) Category category,
+            @RequestParam(required = false) Boolean available) {
+        return productService.findAll(category, available);
     }
 
     @GetMapping("/search")
@@ -35,6 +37,15 @@ public class ProductController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(product);
+    }
+
+    @GetMapping("/{id}/similar")
+    public ResponseEntity<List<Product>> getSimilar(@PathVariable Long id) {
+        List<Product> similar = productService.findSimilar(id);
+        if (similar == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(similar);
     }
 
     @PostMapping

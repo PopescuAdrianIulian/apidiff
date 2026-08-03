@@ -18,5 +18,6 @@ public class Product {
     private String currency;
     private Category category;
     private Boolean available;
+    private Integer stockQuantity;
 
 }
