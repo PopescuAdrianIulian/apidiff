@@ -61,4 +61,9 @@ public class ProductController {
         }
         return ResponseEntity.ok(updated);
     }
+
+    @GetMapping("/health")
+    public String health() {
+        return "Healthy";
+    }
 }
